@@ -23,10 +23,11 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: 2rem;
   background: radial-gradient(circle at 50% 50%, #1e1e2d 0%, #0d0d12 100%);
-  overflow-y: auto;
+  overflow: auto;
 }
 
 /* Scrollbar styling */
