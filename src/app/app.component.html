@@ -11,6 +11,12 @@
                 class="size-btn">
                 {{size}}x{{size}}
             </button>
+            <button 
+                (click)="randomReplay()" 
+                [disabled]="disableClick()"
+                class="random-btn">
+                Random Replay
+            </button>
         </div>
     </header>
 

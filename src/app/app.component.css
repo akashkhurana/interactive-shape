@@ -64,6 +64,31 @@
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
+.random-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-left: 0.5rem;
+}
+
+.random-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+.random-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 :host {
     --item-size: min(75px, 9vh);
 }

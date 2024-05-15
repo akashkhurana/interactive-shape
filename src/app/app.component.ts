@@ -23,8 +23,8 @@ import { RippleDirective } from './directives/ripple.directive';
         animate('300ms cubic-bezier(0.34, 1.56, 0.64, 1)', style({ transform: 'scale(1)', backgroundColor: 'var(--success-color)' }))
       ]),
       transition('selected => *', [
-        animate('300ms ease-in', style({ transform: 'scale(0.8)', opacity: 0.5 })),
-        animate('100ms ease-out', style({ transform: 'scale(1)', opacity: 1 }))
+        animate('200ms ease-out', style({ opacity: 0.5, transform: 'scale(0.95)' })),
+        animate('100ms ease-in', style({ opacity: 1, transform: 'scale(1)' }))
       ])
     ])
   ]
@@ -43,9 +43,9 @@ export class AppComponent {
   orderOfSelection = signal<[number, number][]>([]);
   disableClick = signal<boolean>(false);
 
-  // Computed signal to check if all boxes are selected
+  // Computed signal to check if all available boxes (value 1) are selected (value 2)
   isComplete = computed(() => {
-    return this.allData().flat().filter(v => v === 1).length === 0;
+    return this.allData().flat().every(v => v === 2 || v === 0);
   });
 
   changeGridSize(size: number) {
@@ -62,6 +62,35 @@ export class AppComponent {
     this.allData.set(newData);
     this.orderOfSelection.set([]);
     this.disableClick.set(false);
+  }
+
+  randomReplay() {
+    if (this.disableClick()) return;
+    
+    // Reset and find all available boxes
+    this.resetGrid();
+    const available: [number, number][] = [];
+    this.allData().forEach((row, rIdx) => {
+      row.forEach((val, cIdx) => {
+        if (val === 1) available.push([rIdx, cIdx]);
+      });
+    });
+
+    // Shuffle the order
+    const shuffled = available.sort(() => Math.random() - 0.5);
+    
+    // Mark all as selected (value 2) instantly or can we animate them? 
+    // Let's mark them all and then deselect.
+    const newData = this.allData().map(row => row.map(v => v === 1 ? 2 : v));
+    this.allData.set(newData);
+    this.orderOfSelection.set(shuffled);
+    
+    this.disableClick.set(true);
+    setTimeout(async () => {
+      await this.deselectBoxesInOrder();
+      this.disableClick.set(false);
+      this.orderOfSelection.set([]);
+    }, 500);
   }
 
   async markAsSelected(i: number, j: number): Promise<void> {
