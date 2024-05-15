@@ -64,28 +64,32 @@
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
+:host {
+    --item-size: min(75px, 9vh);
+}
+
 .grid-card {
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
     border-radius: 16px;
-    padding: 1rem;
+    padding: 1.5rem;
     box-shadow: var(--glass-shadow);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.8rem;
 }
 
 .grid-column {
     display: flex;
     flex-direction: row;
-    gap: 0.5rem;
+    gap: 0.8rem;
 }
 
 .grid-item {
-    width: 45px;
-    height: 45px;
+    width: var(--item-size);
+    height: var(--item-size);
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--glass-border);
     border-radius: 10px;
