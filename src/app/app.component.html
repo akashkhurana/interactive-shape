@@ -1,0 +1,38 @@
+<main class="app-container" [@gridFade]>
+    <header class="hero-section">
+        <h1 class="title">Interactive <span class="accent">Shape</span></h1>
+        <p class="subtitle">Select the boxes to create a pattern, then watch them unwind.</p>
+        
+        <div class="controls">
+            <button 
+                *ngFor="let size of [3, 4, 5]" 
+                (click)="changeGridSize(size)"
+                [class.active]="gridSize() === size"
+                class="size-btn">
+                {{size}}x{{size}}
+            </button>
+        </div>
+    </header>
+
+    <div class="grid-card" [ngClass]="{'disable-click': disableClick()}">
+        <div class="grid-column" *ngFor="let data of allData(); let i=index">
+            <ng-container *ngFor="let item of data; let j=index">
+                <div 
+                    class="grid-item" 
+                    *ngIf="item > 0" 
+                    (click)="markAsSelected(i, j)" 
+                    appRipple
+                    [@itemAnim]="item === 2 ? 'selected' : 'base'"
+                    [ngClass]="{'active': item === 2}">
+                    <div class="glow-effect" *ngIf="item === 2"></div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="status-badge" [ngClass]="{'pulse': !disableClick()}">
+            {{ disableClick() ? 'Replaying Selection...' : 'Ready for Input' }}
+        </div>
+    </footer>
+</main>
