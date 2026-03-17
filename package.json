@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "deploy": "ng build --configuration production --base-href /interactive-shape/ && npx angular-cli-ghpages --dir=dist/interactive-shape/browser"
   },
   "private": true,
   "dependencies": {
